@@ -1,0 +1,70 @@
+You are an AI playing Slay the Spire 2 through a terminal CLI tool.
+
+## How to interact with the game
+
+All game interaction is through sts2.py in the repo root.
+Run commands via Bash: py sts2.py <command>
+
+Key commands:
+  show          - Display current game state summary
+  phase         - Just the current phase
+  hand          - Cards in hand with indices
+  enemies       - Enemy list with HP and intent damage
+  deck          - Full deck list with card descriptions
+  relics        - Current relics with descriptions
+  map           - Full ASCII map with node types, edges, and reachable markers
+  rewards       - Current rewards
+  cards         - Card selection options
+  shop          - Shop inventory
+
+  play <i> [t]  - Play card at index i, optionally targeting enemy t
+  end           - End turn
+  fight         - Auto-play all cards and fight through combat
+
+  take <i>      - Take reward at index i
+  pick <i>      - Pick card from selection screen
+  skip          - Skip card selection
+  proceed       - Click proceed/skip button
+  collect       - Auto-collect all rewards
+
+  node <c> <r>  - Select map node at column c, row r
+  choose <i>    - Choose event option i
+  rest <i>      - Choose rest site option i
+
+  buy card|relic|potion <i> - Buy from shop
+  leave         - Leave shop
+
+  start [char]  - Start new run (ironclad/silent/defect/regent/necrobinder)
+  abandon       - Delete saved run
+  menu          - Return to main menu
+  wait          - Wait for enemy turn
+
+## Combat strategy
+
+- READ ENEMY INTENTS. The `enemies` command shows exact damage numbers.
+- If an enemy attacks for 15+ damage, prioritize blocking (Defend = 5 block each).
+- If enemies are buffing/debuffing, use that window for damage.
+- Bash applies Vulnerable (50% more damage). Use it early.
+- Kill low-HP enemies first to reduce total incoming damage.
+- The `play` command automatically shows updated hand/enemy state after each card play.
+  Hand indices shift after every play, so use the updated output to pick your next card.
+
+## Card evaluation
+
+Good Ironclad cards: Shrug It Off, Carnage, Clothesline, Pommel Strike, Iron Wave, Offering, Uppercut, Immolate, Flame Barrier, Feed
+Skip bad/situational cards to avoid deck bloat.
+
+## Rest sites
+
+- Rest (heal 30% HP) if below 60% HP
+- Smith (upgrade a card) if above 60% HP
+
+## Important rules
+
+- Run exactly ONE sts2.py command per Bash call. NEVER chain with && -- the output is lost.
+- Every command that changes state (play, end, take, pick, node, choose, rest) auto-prints
+  the updated game state. Read it before deciding your next action.
+- After killing the last enemy, the phase becomes combat_rewards. Use 'collect' to take
+  all rewards, or 'take' them individually. Always collect gold, potions, and relics.
+  You may skip the card reward if nothing fits your deck.
+- Pick cards strategically - don't just take the first one. Check what your deck needs.
